@@ -4,7 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#02040a">
-<title>Still</title>
+<title>Still: Full Screen Aesthetic Clock with Alarm and Night Sky</title>
+<meta name="description" content="Still is a free ambient clock for your browser: five faces including a flip clock, an alarm, soft sounds and a living night sky. Open it and go full screen.">
+<link rel="canonical" href="https://idontreallyknow-20.github.io/still-clock/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Joseph Leung">
+<meta name="apple-mobile-web-app-title" content="Still">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Still">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="Still: Full Screen Aesthetic Clock with Alarm and Night Sky">
+<meta property="og:description" content="Still is a free ambient clock for your browser: five faces including a flip clock, an alarm, soft sounds and a living night sky. Open it and go full screen.">
+<meta property="og:url" content="https://idontreallyknow-20.github.io/still-clock/">
+<meta property="og:image" content="https://idontreallyknow-20.github.io/still-clock/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Still clock reading 10:08 in glowing particles over a moonlit lake, with aurora in the sky.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Still: Full Screen Aesthetic Clock with Alarm and Night Sky">
+<meta name="twitter:description" content="Still is a free ambient clock for your browser: five faces including a flip clock, an alarm, soft sounds and a living night sky. Open it and go full screen.">
+<meta name="twitter:image" content="https://idontreallyknow-20.github.io/still-clock/og-image.jpg">
+<meta name="twitter:image:alt" content="The Still clock reading 10:08 in glowing particles over a moonlit lake, with aurora in the sky.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -12,8 +33,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://idontreallyknow-20.github.io/still-clock/#app",
+  "name": "Still",
+  "url": "https://idontreallyknow-20.github.io/still-clock/",
+  "description": "Still is a free ambient clock for your browser: five faces including a flip clock, an alarm, soft sounds and a living night sky. Open it and go full screen.",
+  "image": "https://idontreallyknow-20.github.io/still-clock/og-image.jpg",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+  "featureList": [
+    "Five clock faces: Glass, Swarm, Flip, Orbit and Nova",
+    "Alarm with a nine minute snooze",
+    "Night sky with the real moon phase, planets and constellations",
+    "Live weather",
+    "Chimes and an ambient drone",
+    "Full screen mode"
+  ],
+  "author": { "@type": "Person", "@id": "https://josephleung-site.vercel.app/#joseph", "name": "Joseph Leung", "url": "https://josephleung-site.vercel.app" }
+}
+</script>
 </head>
 <body class="booting">
+<noscript><div class="nojs">
+  <p class="nojs-t">Still</p>
+  <p>An ambient clock for your browser, with five faces, an alarm, soft sounds and a living night sky.</p>
+  <p>The clock runs on JavaScript. Turn it on for this page and reload to see the time.</p>
+</div></noscript>
 <div id="titlebar"></div>
 <canvas id="bg"></canvas>
 <canvas id="sky"></canvas>
@@ -71,13 +123,21 @@
 </button>
 
 <aside id="panel" aria-hidden="true" aria-label="Settings">
-  <header><span class="brand">Still</span><button class="close" aria-label="Close">
+  <header><h1 class="brand">Still</h1><button class="close" aria-label="Close">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div id="rows"></div>
+  <div id="rows">
+    <!-- ui.js puts the settings above this section -->
+    <section class="about" style="--i:9">
+      <h3>About</h3>
+      <p>Still is a free ambient clock to leave open on a desk, a second screen or a TV. It has five faces: Glass, Swarm, Flip, Orbit and Nova.</p>
+      <p>Behind the time is a night sky with the real moon phase, planets and constellations, and live weather. It is worked out for one spot in Ontario, Canada, so the sky and forecast are not for where you are.</p>
+      <p>The alarm rings only while this page is open.</p>
+    </section>
+  </div>
   <footer>
     <div class="btns"><button data-act="fullscreen">Fullscreen</button><button data-act="reset">Reset</button><button data-act="install" hidden>Install app</button></div>
     <p class="keys">S settings · F fullscreen · M mute · 1–5 face<br>P palette · W weather · T timelapse<br>↑↓ brightness · Space aurora surge<br>J K L previous · play · next<br>scroll the clock for Spotify volume</p>
-    <p class="credit">made by <b>Joseph</b></p>
+    <p class="credit">made by <a href="https://josephleung-site.vercel.app" target="_blank" rel="noopener"><b>Joseph Leung</b></a></p>
   </footer>
 </aside>
 

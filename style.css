@@ -205,6 +205,12 @@ input[type=range]::-moz-range-thumb { width: 15px; height: 15px; border: 0; bord
 .credit { margin-top: 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .35); }
 .credit b { font-weight: 500; background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a1)); background-size: 300% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: credit 6s linear infinite; }
+.credit a { color: inherit; text-decoration: none; }
+.credit a:hover, .credit a:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--a1); }
+.about p { color: rgba(255, 255, 255, .55); font-size: 12.5px; line-height: 1.55; margin-bottom: 8px; }
+.nojs { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; font-weight: 300; line-height: 1.6; }
+.nojs p { max-width: 34em; color: rgba(255, 255, 255, .7); }
+.nojs .nojs-t { font-size: 64px; font-weight: 200; line-height: 1; color: #fff; }
 @keyframes credit { to { background-position: 300% 0; } }
 
 #toast { position: fixed; left: 50%; bottom: 44px; z-index: 25; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;

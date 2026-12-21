@@ -56,7 +56,7 @@ window.UI = (() => {
     sec.style.setProperty('--i', i++);
     sec.innerHTML = `<h3>${title}</h3>`;
     for (const r of rows) sec.appendChild(build(r));
-    rowsEl.appendChild(sec);
+    rowsEl.insertBefore(sec, rowsEl.querySelector('.about'));
   }
 
   const foot = document.createElement('div');
