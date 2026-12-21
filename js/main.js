@@ -60,6 +60,8 @@
       if (reveal >= text.length) clearInterval(el._t);
     }, 38);
   }
+  /* the page's own title stays behind the time, so a search result or a bookmark still says what this is */
+  const TITLE = document.title;
   let lastInfo = '';
   function updateMeta(t) {
     $('ampm').textContent = t.ampm;
@@ -67,7 +69,7 @@
     const info = Sky.info;
     if (info !== lastInfo) { if (info.replace(/\d/g, '') !== lastInfo.replace(/\d/g, '')) decode($('wx'), info); else { clearInterval($('wx')._t); $('wx').textContent = info; } lastInfo = info; }
     const ms = window.Music && Music.state();
-    document.title = `${t.hm}${t.ampm ? ' ' + t.ampm : ''} · ${ms && ms.playing ? '♪ ' + ms.title : 'Still'}`;
+    document.title = `${t.hm}${t.ampm ? ' ' + t.ampm : ''} · ${ms && ms.playing ? '♪ ' + ms.title : TITLE}`;
   }
 
   /* ---------- events ---------- */
