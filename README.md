@@ -56,4 +56,4 @@ Then open http://127.0.0.1:8787/. On Windows you can double-click `start.cmd`.
 
 Plain JavaScript, canvas and [three.js](https://threejs.org/), with weather from [Open-Meteo](https://open-meteo.com/).
 
-Made by [Joseph Leung](https://josephleung-site.vercel.app).
+Made by [Joseph Leung](https://idontreallyknow-20.github.io).
