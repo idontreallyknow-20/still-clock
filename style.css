@@ -502,3 +502,9 @@ body.music-playing .g-art { opacity: .34; }
   background: linear-gradient(90deg, transparent, var(--a1), var(--t1)); box-shadow: 0 0 .05em var(--glow); opacity: 0; transition: opacity 1s ease, transform .25s linear; }
 body.music-on .g-song { opacity: .9; }
 body.lite .g-art, body.q3 .g-art { display: none; }
+
+/* a phone in portrait is narrower than the sky line and the sound hint: let both wrap, centred */
+@media (max-width: 560px) {
+  #wx { white-space: normal; max-width: calc(100vw - 32px); text-align: center; letter-spacing: .14em; line-height: 1.7; }
+  #hint { text-align: center; }
+}
